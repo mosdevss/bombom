@@ -1,0 +1,6 @@
+@use "../abstracts" as abstracts;
+
+main {
+  width: min(abstracts.$container-width, calc(100% - 2rem));
+  margin: 4rem auto;
+}

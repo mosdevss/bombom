@@ -4,7 +4,7 @@ import { Footer } from '../components/Footer'
 import { Navigation } from '../components/Navigation'
 import NotFound from "../components/NotFound";
 
-import appCss from '../styles.css?url'
+import appCss from '../styles/styles.scss?url'
 
 export const Route = createRootRoute({
   head: () => ({

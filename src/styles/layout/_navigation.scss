@@ -1,0 +1,137 @@
+@use "../abstracts" as abstracts;
+
+.nav {
+  border-bottom: 1px solid abstracts.$color-border;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  width: min(abstracts.$container-width, calc(100% - 2rem));
+  margin-inline: auto;
+  padding-block: 1rem;
+}
+
+.nav-logo {
+  color: abstracts.$color-dark;
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.nav a {
+  color: abstracts.$color-dark;
+  font-weight: 500;
+  text-decoration: none;
+
+  &.active {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+
+  span {
+    width: 1.5rem;
+    height: 2px;
+    background: abstracts.$color-dark;
+    transition:
+      transform 0.3s ease,
+      opacity 0.3s ease;
+  }
+
+  &.open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  &.open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  &.open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}
+
+.nav-drawer {
+  position: fixed;
+  inset-block: 0;
+  right: 0;
+  width: min(20rem, calc(100% - 3rem));
+  background: abstracts.$color-bg;
+  box-shadow: -0.5rem 0 1.5rem rgb(15 23 42 / 0.1);
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  z-index: 9999;
+
+  &.open {
+    transform: translateX(0);
+  }
+}
+
+.nav-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  padding: 0.5rem;
+  background: none;
+  border: none;
+  color: abstracts.$color-dark;
+  cursor: pointer;
+  z-index: 9999;
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 4rem 1.5rem;
+  list-style: none;
+
+  li {
+    position: relative;
+    z-index: 9999;
+  }
+
+  a {
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+}
+
+@include abstracts.respond-below(abstracts.$breakpoint-md) {
+  .nav-links {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+}
+
+// Sits just above $breakpoint-md so the two queries never overlap on the
+// exact boundary pixel (which would hide both nav links and drawer at once).
+@include abstracts.respond-above(48.0625rem) {
+  .nav-drawer {
+    display: none;
+  }
+}

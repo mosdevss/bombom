@@ -1,0 +1,31 @@
+@use "../abstracts" as abstracts;
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  border: 1px solid abstracts.$color-border;
+  border-radius: abstracts.$radius-lg;
+
+  h2 {
+    margin: 0;
+  }
+
+  p {
+    flex-grow: 1;
+    margin: 0;
+    color: abstracts.$color-muted;
+  }
+}
+
+.service-card-price {
+  font-weight: 600;
+  color: abstracts.$color-dark !important;
+}

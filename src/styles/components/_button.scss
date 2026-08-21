@@ -1,0 +1,14 @@
+@use "../abstracts" as abstracts;
+
+.button {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: abstracts.$radius-md;
+  background: abstracts.$color-dark;
+  color: #fff;
+  font: inherit;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
