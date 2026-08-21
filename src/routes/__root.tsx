@@ -2,6 +2,7 @@ import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
 
 import { Footer } from '../components/Footer'
 import { Navigation } from '../components/Navigation'
+import NotFound from "../components/NotFound";
 
 import appCss from '../styles.css?url'
 
@@ -27,6 +28,7 @@ export const Route = createRootRoute({
     ],
   }),
   shellComponent: RootDocument,
+  notFoundComponent: NotFound,
 })
 
 function RootDocument({ children }: { children: React.ReactNode }) {
